@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keni Mi Cielo</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+font-family:'Segoe UI',sans-serif;
+background: linear-gradient(135deg,#ffb6c1,#ff4d6d,#ffc0cb,#ff99cc);
+background-size:400% 400%;
+animation: fondo 10s ease infinite;
+height:100vh;
+}
+
+@keyframes fondo{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.main-title{
+text-align:center;
+color:white;
+font-size:2em;
+margin-top:20px;
+text-shadow:0 0 15px #ff0066;
+}
+
+/* Árbol */
+.tree-container{
+position:relative;
+width:100%;
+height:40vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.tree{
+position:relative;
+}
+
+.trunk{
+width:35px;
+height:130px;
+background:#8b5a2b;
+margin:auto;
+border-radius:10px;
+}
+
+.leaves{
+width:200px;
+height:130px;
+background: radial-gradient(circle,#ff99cc,#ff4d88);
+border-radius:50%;
+position:absolute;
+top:-90px;
+left:-82px;
+}
+
+/* Hojas cayendo */
+.leaf{
+position:absolute;
+width:15px;
+height:15px;
+background:pink;
+border-radius:50%;
+opacity:0.8;
+animation: fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0) rotate(0deg);}
+100%{transform:translateY(100vh) rotate(360deg);}
+}
+
+/* Burbujas */
+.bubble{
+position:absolute;
+bottom:-60px;
+width:45px;
+height:45px;
+border-radius:50%;
+background:rgba(255,255,255,0.4);
+backdrop-filter:blur(5px);
+animation: rise 8s linear infinite;
+cursor:pointer;
+}
+
+@keyframes rise{
+0%{transform:translateY(0);}
+100%{transform:translateY(-110vh);}
+}
+
+.explode{
+background:red !important;
+box-shadow:0 0 25px red;
+}
+
+/* Frases */
+.phrase{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:1.2em;
+font-style:italic;
+text-align:center;
+width:90%;
+animation: fade 3.5s forwards;
+text-shadow:0 0 10px white;
+}
+
+@keyframes fade{
+0%{opacity:0;}
+10%{opacity:1;}
+90%{opacity:1;}
+100%{opacity:0;}
+}
+
+/* Poema */
+.poem{
+position:absolute;
+bottom:70px;
+width:90%;
+left:5%;
+color:white;
+text-align:center;
+font-style:italic;
+text-shadow:0 0 8px #ff0066;
+font-size:14px;
+}
+
+/* Música */
+.music-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+padding:10px 15px;
+background:#ff0066;
+border:none;
+border-radius:20px;
+color:white;
+cursor:pointer;
+box-shadow:0 0 10px #ff0066;
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="main-title">Keni mi cielo 🌸</h1>
+
+<div class="tree-container">
+<div class="tree">
+<div class="trunk"></div>
+<div class="leaves"></div>
+</div>
+</div>
+
+<div class="poem">
+Bajo la luna que brilla serena,<br>
+mi corazón pronuncia tu nombre, Keni, sin pena.<br>
+Como pétalos que el viento decide mover,<br>
+así mi alma a tu lado quiere florecer.<br><br>
+
+Eres la chispa que en mi universo sostiene,<br>
+mi paz infinita, mi todo, mi Keni.<br>
+Si la luna supiera lo que siento por ti,<br>
+bajaría del cielo solo para verte sonreír.<br><br>
+
+Y si algún día el destino nos prueba,<br>
+Lizeth y Keni serán primavera nueva.<br>
+Porque mi amor no es promesa fugaz,<br>
+es raíz profunda que nunca se irá jamás.
+</div>
+
+<audio id="music" loop>
+<source src="canfallinginlove.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Música</button>
+
+<div id="phrase-container"></div>
+
+<script>
+const phrases=[
+"No sé qué hechizo tienes, pero con solo mirarte, todo dentro de mí se enciende.",
+"Tu piel tiene algo que despierta cada parte de mí, como si solo tú supieras cómo hacerlo.",
+"Eres la razón por la que mi cuerpo y mi mente nunca se ponen de acuerdo: uno te desea, el otro te piensa.",
+"No hay distancia ni tiempo que puedan apagar lo que tú provocas en mí.",
+"Desde que te conocí, sonrío sin razón y amo sin miedo.",
+"Eres mi calma en los días difíciles y mi alegría en los días buenos.",
+"Si pudiera elegir de nuevo, te volvería a elegir a ti, una y mil veces.",
+"No necesito promesas eternas, solo seguir construyendo contigo día a día.",
+"No sé qué es la suerte, pero seguro se parece a tenerte conmigo.",
+"La luna puede iluminar el cielo, pero tú iluminas mi vida entera."
+];
+
+function randomColor(){
+const colors=["#ff99cc","#ff66b2","#ff4da6","#ff80bf","#ff1a75","#ff1493"];
+return colors[Math.floor(Math.random()*colors.length)];
+}
+
+function createBubble(){
+const bubble=document.createElement("div");
+bubble.classList.add("bubble");
+bubble.style.left=Math.random()*100+"%";
+
+bubble.addEventListener("click",()=>{
+bubble.classList.add("explode");
+showPhrase();
+setTimeout(()=>bubble.remove(),300);
+});
+
+document.body.appendChild(bubble);
+setTimeout(()=>bubble.remove(),8000);
+}
+
+function showPhrase(){
+const phrase=document.createElement("div");
+phrase.classList.add("phrase");
+phrase.style.color=randomColor();
+phrase.textContent=phrases[Math.floor(Math.random()*phrases.length)];
+document.getElementById("phrase-container").appendChild(phrase);
+setTimeout(()=>phrase.remove(),3500);
+}
+
+setInterval(createBubble,1500);
+
+/* Hojas */
+function createLeaf(){
+const leaf=document.createElement("div");
+leaf.classList.add("leaf");
+leaf.style.left=Math.random()*100+"vw";
+leaf.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(leaf);
+setTimeout(()=>leaf.remove(),10000);
+}
+setInterval(createLeaf,800);
+
+/* Música */
+function toggleMusic(){
+const music=document.getElementById("music");
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+}
+</script>
+
+</body>
+</html>
